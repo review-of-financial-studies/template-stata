@@ -74,7 +74,7 @@ The Consumer Price Index for All Urban Consumers (CPI-U) data is also sourced fr
 - [X] The replication package contains one or more programs to install all dependencies and set up the necessary directory structure.
 
 - **Stata** (code was last run with version 18)
-  - `esttab` command (from `estout` package)
+  - With packages `estout` (3.31) and `pq` (1.9.1)
   
 The packages are included in the `ado` directory. The `main.do` automatically sets the `adopath` to include this directory. The `setup.do` file documents how these were installed, and can be used to re-install them, if so desired (not suggested).
 
@@ -151,7 +151,7 @@ The replication package expects the following directory structure (folders will 
 ### Replication Steps
 
 1. Ensure you have Stata 18 or higher installed
-2. Ensure you have an active internet connection (required to download data from FRED)
+2. Ensure you have an active internet connection
 3. Open Stata with the working directory in the replication package root folder
 4. Run `do "main.do"`
 
