@@ -4,7 +4,7 @@
 > of-financial-studies/template-stata/results/log/
 > main.log
   log type:  text
- opened on:  25 Feb 2026, 16:54:18
+ opened on:  26 Aug 2026, 15:51:20
 
 . 
 . * Run code
@@ -19,140 +19,125 @@
 >     "https://fred.stlouisfed.org/graph/fredgraph
 > .csv?id=UNRATE", ///
 >     varnames(1) stringcols(1) clear
-(encoding automatically selected: ISO-8859-1)
-(2 vars, 937 obs)
+could not open url
+r(603);
 
-. 
-. rename (observation_date unrate) (date unemploym
-> ent_rate)
+end of do-file
+r(603);
 
-. drop if missing(date)
-(0 observations deleted)
-
-. duplicates drop date, force
-
-Duplicates in terms of date
-
-(0 observations are duplicates)
-
-. sort date
-
-. 
-. pq save "data/raw/unemployment_rate.parquet", re
-> place
-File saved to /Users/krise/Documents/GitHub/review
-> -of-financial-studies/template-stata/data/raw/un
-> employment_rate.parquet
-
-. 
-. clear
-
-. import delimited using ///
->     "https://fred.stlouisfed.org/graph/fredgraph
-> .csv?id=CPIAUCSL", ///
->     varnames(1) stringcols(1) clear
-(encoding automatically selected: ISO-8859-1)
-(2 vars, 949 obs)
-
-. 
-. rename (observation_date cpiaucsl) (date cpi)
-
-. drop if missing(date)
-(0 observations deleted)
-
-. duplicates drop date, force
-
-Duplicates in terms of date
-
-(0 observations are duplicates)
-
-. sort date
-
-. 
-. pq save "data/raw/cpi.parquet", replace
-File saved to /Users/krise/Documents/GitHub/review
-> -of-financial-studies/template-stata/data/raw/cp
-> i.parquet
-
-. 
 end of do-file
 
-. do "code/create_analysis_data.do"
+r(603);
+
+. do "/var/folders/g1/87g_4bg57y97pcsk73ydb99c0000
+> gn/T//SD03499.000000"
+
+. do "code/analyze_data.do"
 
 . clear all
 
 . set more off
 
 . 
-. pq use "data/raw/unemployment_rate.parquet", cle
-> ar
+. pq use "data/analysis/macro_data.parquet", clear
+Error: Unknown subfunction 'describe_stata_metadat
+> a'
+r(198);
 
-. pq merge 1:1 date using "data/raw/cpi.parquet"
-Loading parquet file and saving to temporary dta
+end of do-file
+r(198);
 
-    Variable |        Obs        Mean    Std. dev.
->        Min        Max
--------------+------------------------------------
-> ---------------------
-        date |          0
-         cpi |        948    124.0621    89.40953 
->      21.48    326.588
-Merging to data
-
-    Result                      Number of obs
-    -----------------------------------------
-    Not matched                            12
-        from master                         0  (_m
-> erge==1)
-        from using                         12  (_m
-> erge==2)
-
-    Matched                               937  (_m
-> erge==3)
-    -----------------------------------------
-
-. keep if _merge == 3
-(12 observations deleted)
-
-. drop _merge
-
-. 
-. gen date_daily = daily(date,"YMD")
-
-. gen date_monthly = mofd(date_daily)
-
-. format date_monthly %tm
-
-. drop date date_daily
-
-. rename date_monthly date
-
-. tsset date, monthly
-
-Time variable: date, 1948m1 to 2026m1
-        Delta: 1 month
-
-. 
-. gen inflation = (cpi - L12.cpi) / L12.cpi * 100
-(13 missing values generated)
-
-. drop if missing(inflation, unemployment_rate)
-(13 observations deleted)
-
-. keep if date >= tm(1970m1)
-(252 observations deleted)
-
-. 
-. pq save "data/analysis/macro_data.parquet", repl
-> ace
-File saved to /Users/krise/Documents/GitHub/review
-> -of-financial-studies/template-stata/data/analys
-> is/macro_data.parquet
-
-. 
 end of do-file
 
-. do "code/analyze_data.do"
+r(198);
+
+. which pq
+ado/p/pq.ado
+*! pq - read/write parquet files with stata
+*! Version 4.0.2 - Allow limit core usage with pq 
+> set_threads
+*!         4.0.1 - Add Stata metadata round-trippi
+> ng (variable/value labels, notes, formats,
+*!                 characteristics) through `pq sa
+> ve`/`pq use`. Faster `pq use`: batched variable
+*!                 allocation cuts load time up to
+>  ~4x on large files and ~7x on wide files
+*!                 (see benchmarks.md).  Add metad
+> ata roundtrip of stata types.
+*!         3.0.9 - Add safe_int64 option: error (n
+> aming columns) when Int64/UInt64 values exceed
+*!                 +/-2^53 and would silently lose
+>  precision as a Stata double; safe_int64 auto-lo
+> ads
+*!                 the affected columns as strings
+>  instead of erroring.
+*!                 Also fix regression to properly
+>  read columns with names longer than 32 characte
+> rs.
+*!         3.0.8 - Fix overflow/null regression (c
+> ast to larger type to avoid losing values to res
+> erved nulls)
+*!         3.0.7 - Fix for write subset of variabl
+> es, support for arrow extension types
+*!                                 Fix for relaxed
+>  on directory read
+*!                                 Auto infer file
+>  format on pq read-like
+*!         3.0.6 - Update underlying rust library 
+> for better SPSS write compatibility
+*!         3.0.5 - Fix random_n() off-by-one; fix 
+> pq use with wide varlists hitting Stata's plugin
+> -call
+*!                 string limit; aggressive memory
+>  return on Linux for HPC/cgroup environments. Fi
+> x for weird label char edge case
+*!         3.0.0 - Add robust SPSS/CSV round-trip 
+> support, faster CSV read/write than native stata
+>  CSV
+*!                                 faster SAS read
+> s.
+*!                                 Better handling
+>  reads of strl columns, handle datasets that exc
+> eed the limit
+*!                                 of Stata's C pl
+> ugin API.  Better options for low-memory parquet
+>  writes
+*!         2.0.0 - Fix float32 compress, improve s
+> trL (string) load, allow large file load/save
+*!                 1.9.1 - Fix parquet->stata inte
+> ger cast overflow bug
+*!         1.9.0 - Vastly simplified use/append co
+> de to make it easier to manage and debug.  No ch
+> ange to API/function signature or functionality
+*!                 1.8.0 - Fix pq append for subse
+> ts of variables, add settable batch_size *
+*!                 1.7.4 - fix str length bug for 
+> special characters (str lengths is number of byt
+> es not characters) *
+*!                 1.7.3 - Minor change to saves w
+> ith partition and compress - don't downcast to b
+> oolean to avoid a=true/a=false columns (so it's 
+> a=1/a=0)*
+*!             1.7.2 - Fix overzealous compress on
+>  parquet use (to respect stata's odd integer lim
+> its) *
+*!             1.7.1 - fix bug where variables tha
+> t contain another variable in them not loading w
+> ith *
+*!         1.7.0 - upgrade to rust polars 0.49, ad
+> d option to save labels rather than numeric valu
+> e
+
+. ado dir pq
+
+[1] package pq from http://fmwww.bc.edu/repec/boco
+> de/p
+      'PQ': module to read, write, and manage Parq
+> uet files in Stata
+
+. do "/Users/krise/Documents/GitHub/review-of-fina
+> ncial-studies/template-stata/code/analyze_data.d
+> o"
 
 . clear all
 
@@ -193,20 +178,30 @@ file
     format
 
 . 
-. reg unemployment_rate inflation
+. reghdfe unemployment_rate inflation, noabsorb
+(MWFE estimator converged in 1 iterations)
 
-      Source |       SS           df       MS     
->  Number of obs   =       672
--------------+----------------------------------  
->  F(1, 670)       =      2.26
-       Model |  6.62024484         1  6.62024484  
->  Prob > F        =    0.1335
-    Residual |  1965.55096       670  2.93365815  
->  R-squared       =    0.0034
--------------+----------------------------------  
->  Adj R-squared   =    0.0019
-       Total |  1972.17121       671  2.93915232  
->  Root MSE        =    1.7128
+HDFE Linear regression                            
+> Number of obs                                   
+>                 =        672
+Absorbing 1 HDFE group                            
+> F(   1,    670)                                 
+>                 =       2.26
+                                                  
+> Prob > F                                        
+>                 =     0.1335
+                                                  
+> R-squared                                       
+>                 =     0.0034
+                                                  
+> Adj R-squared                                   
+>                 =     0.0019
+                                                  
+> Within R-sq.                                    
+>                 =     0.0034
+                                                  
+> Root MSE                                        
+>                 =     1.7128
 
 --------------------------------------------------
 > ----------------------------
@@ -240,13 +235,3 @@ unemployme~e | Coefficient  Std. err.      t    P>
 . 
 end of do-file
 
-. 
-. * Close log
-. log close
-      name:  <unnamed>
-       log:  /Users/krise/Documents/GitHub/review-
-> of-financial-studies/template-stata/results/log/
-> main.log
-  log type:  text
- closed on:  25 Feb 2026, 16:54:20
---------------------------------------------------

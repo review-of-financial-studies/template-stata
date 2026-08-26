@@ -74,9 +74,9 @@ The Consumer Price Index for All Urban Consumers (CPI-U) data is also sourced fr
 - [X] The replication package contains one or more programs to install all dependencies and set up the necessary directory structure.
 
 - **Stata** (code was last run with version 18)
-  - With packages `estout` (3.31) and `pq` (1.9.1)
+  - With packages `estout` (3.31), `ftools` (2.50.0), `pq` (1.9.1), `reghdfe` (1.3.1), and `require` (1.3.1).
   
-The packages are included in the `ado` directory. The `main.do` automatically sets the `adopath` to include this directory. The `setup.do` file documents how these were installed, and can be used to re-install them, if so desired (not suggested).
+The packages are included in the `ado` directory. The `main.do` automatically sets the `adopath` to include this directory. The `setup.do` file documents how these were installed, and can be used to re-install them, if so desired (not recommended, as it may install newer versions).
 
 ### Controlled Randomness
 

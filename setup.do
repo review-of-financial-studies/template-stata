@@ -10,3 +10,6 @@ adopath ++ PLUS
 * NOTE: installed packages from the environment can be shipped with the package
 ssc install pq, replace
 ssc install estout, replace
+ssc install reghdfe, replace
+ssc install ftools, replace
+ssc install require, replace

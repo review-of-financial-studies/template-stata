@@ -19,7 +19,7 @@ twoway ///
 graph export "results/figures/unemployment_inflation.png", ///
     replace width(1400)
 
-reg unemployment_rate inflation
+reghdfe unemployment_rate inflation, noabsorb
 
 esttab using "results/tables/phillips_regression.txt", ///
     replace se label ///
