@@ -170,10 +170,10 @@ The provided code reproduces:
 - [X] All tables and figures in the paper
 - [ ] Selected tables and figures in the paper, as explained and justified below.
 
-| Figure/Table # | Program | Output file | Note |
-|----------------|---------|-------------|------|
-| Figure 1 | code/analyze_data.do | results/figures/unemployment_inflation.png | Scatterplot with fitted line |
-| Table 1 | code/analyze_data.do | results/tables/phillips_regression.txt | Regression results |
+| Figure/Table # | Program | Output file |
+|----------------|---------|-------------|
+| Figure 1 | code/analyze_data.do | results/figures/unemployment_inflation.png |
+| Table 1 | code/analyze_data.do | results/tables/phillips_regression.txt |
 
 ## References
 
